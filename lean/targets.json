@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053444-82C1-SwitchedTwistedSSEPReachability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For fixed $L,N,f,g$, let $R$ mean that for every initial sector of either model and every target configuration, the target has positive probability after some finite number of alternating switches from that sector. Let $U$ mean that the union of the two configuration graphs is connected. Write $H=\\langle f,g\\rangle$, $D=[H,H]$, and $K=\\langle(f,f^{-1}),(g,g^{-1})\\rangle\\le H\\times H$. For $a\\in X$, let $H_a$ be the stabilizer of $a$ in $H$.\n\nDefine the condition $Q_L$ by ring size.\n\n- If $L\\ge 3$, $Q_L$ means that $D$ acts transitively on $X$.\n- If $L=2$, $Q_L$ means that $|K|=N^2\\,|K\\cap(H_a\\times H_a)|$ for every $a\\in X$.\n\nProve that $R\\iff(U\\land Q_L)$ and $U\\iff Q_L$ for every such ring size, label set and pair of twists.",
+          "title": "Full support under alternating twists in the symmetric simple exclusion process",
+          "value": "The criterion determines when alternating two equilibrium dynamics can reach every configuration. It expresses reachability in terms of permutation groups, with a separate condition for the two-site ring."
+        },
+        "zh": {
+          "statement": "对于固定的 $L,N,f,g$，设 $R$ 表示如下性质。对任一模型的任意初始扇区和任意目标构型，从该扇区出发，经过某个有限次数的交替切换后，目标构型出现的概率为正。设 $U$ 表示两张构型图的并图连通。记 $H=\\langle f,g\\rangle$、$D=[H,H]$，以及 $K=\\langle(f,f^{-1}),(g,g^{-1})\\rangle\\le H\\times H$。对 $a\\in X$，记 $H_a$ 为 $a$ 在 $H$ 中的稳定子。\n\n按环的格点数定义条件 $Q_L$。\n\n- 若 $L\\ge 3$，$Q_L$ 表示 $D$ 在 $X$ 上的作用是传递的。\n- 若 $L=2$，$Q_L$ 表示对每个 $a\\in X$ 都有 $|K|=N^2\\,|K\\cap(H_a\\times H_a)|$。\n\n证明对所有满足上述假设的格点数、标签集和扭转置换对，都有 $R\\iff(U\\land Q_L)$ 和 $U\\iff Q_L$。",
+          "title": "交替扭转的对称简单排斥过程何时具有全支撑",
+          "value": "该判据确定交替运行两套平衡动力学何时可以到达每个构型，并用置换群描述可达性，其中两格点环有独立的判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mathieu Dabrowski",
+          "Loïc Poulain d’Andecy",
+          "Eric Ragoucy"
+        ],
+        "locator": "§7 “Outlook”, second paragraph, printed and PDF p. 22, the question beginning “On the mathematical side, given two twisted SSEP”.",
+        "path": "README.md",
+        "prior_credit": "The paper poses the question and establishes the branching probabilities in Proposition 5.2. TrureTuring registered the two ring-size criteria in issue #30601 and proved them in the cited fixed declaration D5.S3.StatisticalMechanics.ParticleProcesses.SwitchedTwistedSSEP.result.",
+        "revision": "b25a80a048828e4fcb6c01bd4305c1d80ea926ce",
+        "sha256": "cc3a62021477d0401c2aa7c9238fbbdf7c4f870634e431747facbc726bba6f57"
+      },
+      "state": "preparing",
+      "target_digest": "986e6e9c2c2ce3851a347f20eec0a1da768f3f90b87f735a270f2f2920084235"
+    }
+  }
 }
