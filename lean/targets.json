@@ -24,6 +24,30 @@
           "value": "该判据确定交替运行两套平衡动力学何时可以到达每个构型，并用置换群描述可达性，其中两格点环有独立的判据。"
         }
       },
+      "review": {
+        "boundary_cases": "Both allowed ring-size branches include their endpoint, L = 2 and L = 3 respectively. N = 1 is included with one configuration and trivial label action. The initial sector is the support at zero switches.",
+        "correspondence": {
+          "conclusion": "Full reachability is equivalent to union connectivity together with the applicable group condition. Union connectivity is separately equivalent to that group condition in each ring-size case.",
+          "correspondence": "Fin L → Fin N models the configurations. The move closures give sectors and union connectivity. Proposition 5.2 converts positive branch probability to the overlap recursion in alternatingSectorReach.",
+          "definitions": "The ring and label set are from Section 2.1, the moves from Section 3.1, and the sectors and stationary states from Section 4.1. The group quantities follow TrureTuring issue #30601.",
+          "hypotheses": "The label set is nonempty and the ring has at least two sites. Two permutations twist the same boundary bond, and the initial law and each subsequent switch use sector equilibrium.",
+          "reviewer": "site-review-opHBR0g4UqlyNx_-pVBlnAQKj-bzoFaGVHBu6gsvwdY",
+          "scope": "The target settles full support under equilibrated alternation. Section 7 supplies the question and TrureTuring supplies the complete classification. Remark 6.3 asks a separate question about the model of equation (6.12).",
+          "source_statement": "Section 7, p. 22 of arXiv:2602.18204v2 asks which pairs of twists yield positive probability for any configuration after repeated switching."
+        },
+        "dependencies": "The source model and its branching law are in §§2.1, 3.1, 4.1 and 5.1–5.2. The frozen target imports Mathlib. The fixed TrureTuring declaration supplies the cited proof of the two classification conjuncts.",
+        "domains": "Natural L and N satisfy 1 < L and 0 < N. The twists are permutations of Fin N, the graph vertices are functions Fin L → Fin N, and switch counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "997ad8cacdc7acbcabe5ebe37ef57ec07d52496cac58b9beaf00f508dc7459ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5a2edf271b330b8f68bc35777f163ca7466c139d0da11541954eda682a09745"
+        },
+        "nonvacuity": "For each allowed L and N a constant configuration exists. Its component contains its representative, so the initial law and the branching denominator are well defined.",
+        "preparer": "site-publication-b25a80a048828e4fcb6c01bd4305c1d80ea926ce",
+        "reviewer": "site-review-opHBR0g4UqlyNx_-pVBlnAQKj-bzoFaGVHBu6gsvwdY",
+        "source_sha256": "cc3a62021477d0401c2aa7c9238fbbdf7c4f870634e431747facbc726bba6f57",
+        "target_digest": "986e6e9c2c2ce3851a347f20eec0a1da768f3f90b87f735a270f2f2920084235"
+      },
       "source": {
         "authors": [
           "Mathieu Dabrowski",
@@ -36,7 +60,7 @@
         "revision": "b25a80a048828e4fcb6c01bd4305c1d80ea926ce",
         "sha256": "cc3a62021477d0401c2aa7c9238fbbdf7c4f870634e431747facbc726bba6f57"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "986e6e9c2c2ce3851a347f20eec0a1da768f3f90b87f735a270f2f2920084235"
     }
   }
