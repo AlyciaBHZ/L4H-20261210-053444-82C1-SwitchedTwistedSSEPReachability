@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two sites are included, where the plain swap and the twisted move act on the same two sites. One site and zero labels are excluded.",
+      "clause": "domain",
+      "conclusion": "The classification is required for each permitted system. Both permutations use the same last-to-first bond under boundaryMove.",
+      "definitions": "Fin L → Fin N assigns one of the N labels independently to each of the L sites. Equiv.Perm supplies bijections on the same Fin N.",
+      "dependencies": "Section 2.1 gives the label range and the ring. Section 3.1 specifies the distinguished bond. Proposition 4.10 explicitly treats rings with at least two sites.",
+      "hypotheses": "Over natural numbers, 1 < L is equivalent to L at least two and 0 < N is equivalent to N at least one.",
+      "nonvacuity": "Positive N gives a constant-zero configuration for every allowed L, so the configuration space and the set of initial sectors are inhabited.",
+      "quantifiers": "The proposition ranges over every natural ring size and label count in the domain and every ordered pair of twists.",
+      "scope_and_credit": "The source supplies the model and positive label domain. Issue #30601 registers the uniform classification over this domain, including the two-site case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L = 2 the plain adjacent swap is still present. Identity twists and self-moves are permitted and preserve the component interpretation.",
+      "clause": "moves-and-sectors",
+      "conclusion": "The elementary moves are involutions. Their equivalence closure gives the connected component, which sector collects as a finite set.",
+      "definitions": "Lean sends the old last entry through s inverse into the first site and the old first entry through s into the last site. The other entries stay fixed.",
+      "dependencies": "Equations (3.1)–(3.3) in Section 3.1 specify both move types. Definition 4.1 and Remark 4.2 on p. 11 identify sectors for this dynamics.",
+      "hypotheses": "The first and last sites are distinct by 1 < L. The twist is a permutation, so its inverse in the second coordinate is defined.",
+      "nonvacuity": "Each vertex belongs to its own sector by reflexivity of the closure, including a configuration fixed by every move.",
+      "quantifiers": "For either twist, each index with i + 1 < L defines an ordinary move on every configuration. The boundary move is also available at every configuration.",
+      "scope_and_credit": "The graph is the move graph of the paper’s twisted SSEP with site indices shifted from 1 through L to Fin L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At step zero the support is the given sector. At every successor step each currently supported point lies in an intersecting sector of the new model.",
+      "clause": "equilibrated-switching-support",
+      "conclusion": "Proposition 5.2 gives positive weight exactly for a nonempty intersection. Uniformity in the new sector then gives positive configuration mass throughout that sector.",
+      "definitions": "AlternatingSectorReach begins with the given sector and uses start and step parity to choose the new model. SwitchSupport takes the union of the admitted sectors.",
+      "dependencies": "Proposition 4.4 and equation (5.1) give uniformity. Definition 5.1 and Proposition 5.2 give the kernel and Section 5.2 illustrates iterated alternation.",
+      "hypotheses": "The initial law is uniform on its sector and each new model reaches sector equilibrium. The finite current sector is nonempty and all mixture weights are nonnegative.",
+      "nonvacuity": "Every sector contains its representative, hence the denominator is positive. The sector containing any supported point gives at least one outgoing positive branch.",
+      "quantifiers": "From each supported current sector the recurrence admits every sector of the other model with nonempty intersection, at every successor step.",
+      "scope_and_credit": "The frozen proposition captures positive support for equilibrated switches. The exact weights appear in the manuscript and in the fixed upstream declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count can be zero for a point already in the initial sector. Monotonicity also allows a positive common count if required by the wording.",
+      "clause": "full-reachability-quantifiers",
+      "conclusion": "The stepwise support grows because each currently supported point lies in an intersecting sector of the other model. The maximum of the finitely many target counts gives simultaneous full support for a given start.",
+      "definitions": "The starting Boolean chooses the initial twist, and membership in SwitchSupport represents positive target probability after the chosen count.",
+      "dependencies": "Section 7 asks about positive probability after repeated switches. Section 5 supplies the branch interpretation used in the targetwise formulation.",
+      "hypotheses": "Each switch uses the other twist and completes its sector equilibration. The system is fixed and has finitely many possible configurations.",
+      "nonvacuity": "Every permitted system has configurations and initial sectors, so the quantifiers test actual initial laws and targets.",
+      "quantifiers": "Every starting model, sector representative and target precede the existential natural switch count. Sector representatives range over all initial sectors.",
+      "scope_and_credit": "The scope is existence of full support in the equilibrated model. The source question and target permit finite switch counts that depend on the system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three sites are included in this branch. With one label the action is transitive and the configuration graph has one vertex.",
+      "clause": "three-or-more-sites",
+      "conclusion": "For this ring size, the target makes union connectivity equivalent to transitivity of the derived subgroup on the label set.",
+      "definitions": "The closure of the two given permutations is H. The commutator subgroup of H is mapped through its inclusion into the ambient permutation group.",
+      "dependencies": "Section 7 supplies the classification question. Issue #30601 and the fixed result at lines 937–940 supply this group criterion.",
+      "hypotheses": "There are at least three sites and a positive number of labels. The derived subgroup acts on the same Fin N as H.",
+      "nonvacuity": "The carrier Fin N is nonempty under the stated hypothesis, so action pretransitivity expresses the ordinary transitivity criterion on the label set.",
+      "quantifiers": "The branch is required for every allowed pair of permutations when L is at least three, and transitivity quantifies over every ordered pair of labels.",
+      "scope_and_credit": "TrureTuring supplies the derived-group criterion that answers the paper’s question for rings of at least three sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 1 both group cardinalities and N squared equal one. This branch covers exactly the shortest allowed ring.",
+      "clause": "two-sites",
+      "conclusion": "The factor N squared counts ordered label pairs. The identity asserts full diagonal orbit size by orbit–stabilizer, precisely the criterion linked to union connectivity.",
+      "definitions": "The generators of K pair each twist with its inverse, placing K in H × H. The subgroup meet with H_a × H_a fixes the diagonal pair (a,a).",
+      "dependencies": "Issue #30601 gives the one-label and every-label formulations. Fixed upstream lines 290–314 and 925–928 give the cardinality form and its connectivity equivalence.",
+      "hypotheses": "L equals two and N is positive. The permutation groups and stabilizers are finite, so all Nat.card expressions count the indicated sets.",
+      "nonvacuity": "A label a exists under the positive N assumption. A full orbit for any diagonal pair gives a transitive action and hence the identity at every a.",
+      "quantifiers": "The cardinality identity is required for every a in the label set and every permitted pair of twists on a two-site ring.",
+      "scope_and_credit": "The two-site stabilizer identity is TrureTuring’s answer for L = 2. The paper supplies the ring model and reachability question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L = 2 reaches the two-site branch and L = 3 reaches the commutator branch. The target permits coinciding twists and the singleton label set.",
+      "clause": "classification-equivalences",
+      "conclusion": "Both directions of R iff U and Q together are requested, and both directions of U iff Q are required at the applicable ring size.",
+      "definitions": "RegisteredReachabilityAnswer is R iff the conjunction of U and the size-selected group criterion. UnionConnected requires all vertices to be related by the union move closure.",
+      "dependencies": "The frozen goal contains both claims. The fixed declaration gives these first two conjuncts, and its branching-positivity and support identities explain the model correspondence.",
+      "hypotheses": "The conditional selects the commutator criterion at 3 ≤ L. Under 1 < L the other case is precisely L = 2.",
+      "nonvacuity": "The graph and initial sectors are inhabited because N is positive. The ring-size cases cover all allowed L, so one criterion always applies.",
+      "quantifiers": "Every allowed L, N, f and g must satisfy both requested equivalences. The second is encoded as two implications whose hypotheses exhaust the allowed sizes.",
+      "scope_and_credit": "The paper asks for conditions for full support. The registered answer and the fixed proof of the two equivalences belong to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5a2edf271b330b8f68bc35777f163ca7466c139d0da11541954eda682a09745",
+  "repository": "lean4human/L4H-20261210-053444-82C1-SwitchedTwistedSSEPReachability",
+  "reviewer_operation": "site-review-opHBR0g4UqlyNx_-pVBlnAQKj-bzoFaGVHBu6gsvwdY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the frozen domain, move graphs and sectors, equilibrium support, full reachability quantifiers, the two group criteria and the final equivalences. Sections 2–5 give the model used by the question in Section 7. Each Lean fragment and manuscript excerpt is literal. The targetwise finite count has the simultaneous full-support interpretation by monotone support on a finite configuration space. Issue #30601 and the fixed TrureTuring theorem supply the exact group criteria. Remark 6.3 has its own scope and coordinates.",
+  "source_digest": "cc3a62021477d0401c2aa7c9238fbbdf7c4f870634e431747facbc726bba6f57",
+  "target_id": "proposition"
+}
